@@ -30,35 +30,21 @@ public class MovimientoJugador : MonoBehaviour
     void Update()
     {
         LeerMovimiento();
-        RotarPersonaje();
-        EstaEnElSuelo();
         ActualizarAnim();
         LeerAtaque();
     }
 
     void ActualizarAnim()
     {
-        if (movimiento.x == 0)
+        if (movimiento.magnitude != 0)
         {
-            anim.SetBool("Moviendo", false);
+            anim.SetFloat("MovX", movimiento.x);
+            anim.SetFloat("MovY", movimiento.y);
+            anim.SetBool("Moviendo", true);
         }
         else
         {
-            anim.SetBool("Moviendo", true);
-        }
-    }
-
-    private void RotarPersonaje()
-    {
-        if (movimiento.x < 0)
-        {
-            // sprite.flipX = true;
-            gameObject.transform.rotation = new Quaternion(0, 180, 0, 0);
-        }
-        else if (movimiento.x > 0)
-        {
-            // sprite.flipX = false;
-            gameObject.transform.rotation = new Quaternion(0, 0, 0, 0);
+            anim.SetBool("Moviendo", false);
         }
     }
 
@@ -83,6 +69,16 @@ public class MovimientoJugador : MonoBehaviour
             // Derecha
             movimiento = Vector3.right;
         }
+        else if (Input.GetKey(KeyCode.W))
+        {
+            //arriba
+            movimiento = Vector3.up;
+        }
+        else if (Input.GetKey(KeyCode.S))
+        {
+            //abajo
+            movimiento = Vector3.down;
+        }
         else
         {
             movimiento = new Vector3();
@@ -91,37 +87,14 @@ public class MovimientoJugador : MonoBehaviour
 
     void FixedUpdate()
     {
+        // Movimiento horizontal y vertical
+        cuerpo.velocity = new Vector2(movimiento.x * velocidad, movimiento.y * velocidad);
 
-        cuerpo.velocity = new Vector2(movimiento.x * velocidad, cuerpo.velocity.y);
         if (knockBack != Vector2.zero)
         {
             cuerpo.AddForce(knockBack);
             knockBack = Vector2.zero;
         }
-    }
-
-    bool EstaEnElSuelo()
-    {
-        RaycastHit2D rc = Physics2D.BoxCast(
-            transform.position, tamannoCaja, 0, Vector2.down, distCaja, capaSuelo);
-        if (rc)
-        {
-            return true;
-        }
-        else
-        {
-            return false;
-        }
-    }
-
-    void OnDrawGizmos()
-    {
-        if (EstaEnElSuelo())
-        {
-            Gizmos.color = Color.red;
-        }
-        Gizmos.DrawWireCube(transform.position + Vector3.down * distCaja, tamannoCaja);
-        Gizmos.color = Color.white;
     }
 
     public void RecibeDanno(int cuanto, Vector2 posEnemigo)
