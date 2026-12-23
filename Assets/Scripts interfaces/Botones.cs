@@ -20,6 +20,11 @@ public class MenuInicio : MonoBehaviour
        SceneManager.LoadScene("MenuPrincipal");
     }
 
+    public void IrAJugar() 
+    {
+        SceneManager.LoadScene("Pasillo");
+    }
+
     public void Salir()
     {
         Application.Quit();

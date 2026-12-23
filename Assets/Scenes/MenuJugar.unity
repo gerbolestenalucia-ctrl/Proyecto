@@ -206,9 +206,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 37212198}
-        m_TargetAssemblyTypeName: CamaraController, Assembly-CSharp
-        m_MethodName: IniciarAcercamiento
+      - m_Target: {fileID: 774538309}
+        m_TargetAssemblyTypeName: MenuInicio, Assembly-CSharp
+        m_MethodName: IrAJugar
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
